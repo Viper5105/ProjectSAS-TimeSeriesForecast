@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_rpm_arima11",
+  "source_file": "Models/2-RPM_ARIMA11.sas",
+  "source_blob_sha": "8604bc5c900ef441962b5f2c8cc4d04e01ba9873",
+  "source_commit": "e70828c7793cb0d764cfe674067bbd8ab204e611",
+  "notes": "ARIMA(1,0,0)(0,1,0)[12] identify/estimate/forecast on monthly RPM with 12 lead periods. Original reads PROJECT1.AIRTRAFFIC_F1; replaced with the same 30-row real sample used in t001, drawn from this repo's own Models/airtraffic_FLT_RAMP.csv. PROC logic and options unchanged."
+}

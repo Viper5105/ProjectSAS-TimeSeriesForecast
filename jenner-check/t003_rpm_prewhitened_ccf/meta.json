@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_rpm_prewhitened_ccf",
+  "source_file": "Models/3-RPM-prewhitened-model-ccf.sas",
+  "source_blob_sha": "113d9936a8f70eefbb9b1369b309a7648dc8c083",
+  "source_commit": "e70828c7793cb0d764cfe674067bbd8ab204e611",
+  "notes": "Sequential prewhitened cross-correlation modeling: four identify/estimate pairs (univariate ARIMA on ASM, Flt, LF, Pax, followed by RPM crosscorr with each) -- 8 models total. Original reads PROJECT1.AIRTRAFFIC1; replaced with the same 30-row real sample used in t001/t002, drawn from this repo's own Models/airtraffic_FLT_RAMP.csv. PROC logic and options unchanged."
+}

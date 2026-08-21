@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-08-21T04:57:53.637822+00:00",
+  "_captured_run_id": "r_3e296b27a26e4b7bb83d410d18dac786",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote work.preProcessedData (30 rows, 6 columns).",
+    "NOTE: PROC ARIMA completed. 8 model(s) estimated."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

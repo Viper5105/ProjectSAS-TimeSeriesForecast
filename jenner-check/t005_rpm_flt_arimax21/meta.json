@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_rpm_flt_arimax21",
+  "source_file": "Models/6-RPM_FLT_ARIMAX21.sas",
+  "source_blob_sha": "4910208b348da77c231b3f997688c1c84029175f",
+  "source_commit": "e70828c7793cb0d764cfe674067bbd8ab204e611",
+  "notes": "ARIMAX(1,2,12) transfer-function model of monthly RPM (revenue passenger miles) against flight counts (Flt), with a 12-period forecast. Original reads PROJECT1.AIRTRAFFIC_FLT_RAMP_F; replaced with the same 30-row real sample used in the other bundles, drawn from this repo's own Models/airtraffic_FLT_RAMP.csv. PROC logic and options unchanged."
+}
