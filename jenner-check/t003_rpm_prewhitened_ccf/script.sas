@@ -1,0 +1,75 @@
+/* Adapted from Models/3-RPM-prewhitened-model-ccf.sas
+ * Original reads PROJECT1.AIRTRAFFIC1 (a local SAS library on the
+ * author's machine). Here the same 30 monthly observations are sampled
+ * directly from the repo's own Models/airtraffic_FLT_RAMP.csv and
+ * loaded inline. The sequence of prewhitened cross-correlation
+ * identify/estimate pairs against ASM, Flt, LF, and Pax is untouched.
+ */
+
+ods noproctitle;
+ods graphics / imagemap=on;
+
+data work.preProcessedData;
+	input Date :monyy7. RPM ASM Flt LF Pax;
+	format Date monyy7.;
+	datalines;
+JUL2020 22058844 45793931 427918 48.17 24053884
+AUG2020 23814064 49979942 459910 47.65 25831100
+SEP2020 23063760 43165905 397791 53.43 25268025
+OCT2020 27858809 49271621 433913 56.54 30009436
+NOV2020 27949973 53674509 450701 52.07 28757534
+DEC2020 30826732 57387103 467620 53.72 30532865
+JAN2021 27792473 55241945 449262 50.31 27291696
+FEB2021 26318431 48894173 396590 53.83 26604490
+MAR2021 42678566 67259515 541632 63.45 42796798
+APR2021 47638554 68916725 555249 69.12 47796661
+MAY2021 57814938 76718359 610401 75.36 57693367
+JUN2021 68533017 84559672 666566 81.05 66145224
+JUL2021 78039874 92551868 717100 84.32 73772808
+AUG2021 71730666 91174089 712664 78.67 66988064
+SEP2021 60545242 83937590 654042 72.13 58746082
+OCT2021 66919419 87171954 677379 76.77 65906829
+NOV2021 67941900 86145540 668512 78.87 65777748
+DEC2021 71870782 90124701 665686 79.75 66628465
+JAN2022 56453337 85200910 628054 66.26 51863112
+FEB2022 58032817 79148105 586629 73.32 54801918
+MAR2022 77887859 94020835 691979 82.84 72489903
+APR2022 78800100 92444015 679597 85.24 71916439
+MAY2022 83495540 97237814 709698 85.87 75777537
+JUN2022 87619968 98299154 708118 89.14 77392138
+JUL2022 92074279 104620153 739118 88.01 80375197
+AUG2022 87914480 103082546 726120 85.29 76635996
+SEP2022 80324058 94984116 679388 84.57 71426961
+OCT2022 84114840 98098981 697047 85.74 76349699
+NOV2022 78886747 94867498 664820 83.15 71896946
+DEC2022 82320321 98645259 663948 83.45 71887680
+;
+run;
+
+proc sort data=work.preProcessedData out=Work.preProcessedData;
+	by Date;
+run;
+
+proc arima data=Work.preProcessedData plots
+     (only)=(series(corr crosscorr) residual(corr normal wn) );
+	identify var=ASM(1 12);
+	estimate p=(1) q=(12) method=ML;
+	identify var=RPM crosscorr=(ASM(1 12));
+	estimate input=(ASM(1 12)) method=ML;
+	identify var=Flt(1 12);
+	estimate p=(1 2) q=(12) method=ML;
+	identify var=RPM crosscorr=(Flt(1 12));
+	estimate input=(Flt(1 12)) method=ML;
+	identify var=LF(1 12);
+	estimate p=(1 2) q=(12) method=ML;
+	identify var=RPM crosscorr=(LF(1 12));
+	estimate input=(LF(1 12)) method=ML;
+	identify var=Pax(1 12);
+	estimate p=(1) q=(12) method=ML;
+	identify var=RPM crosscorr=(Pax(1 12));
+	estimate input=(Pax(1 12)) method=ML;
+	run;
+quit;
+
+proc delete data=Work.preProcessedData;
+run;

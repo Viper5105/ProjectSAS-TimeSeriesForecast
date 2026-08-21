@@ -1,0 +1,51 @@
+Name of Variable = RPM
+
+Number of Observations    30
+
+Descriptive Statistics
+
+  Mean           59710679.6667
+  Std Dev        23563357.5833
+  Minimum        22058844.0000
+  Maximum        92074279.0000
+
+Autocorrelations
+
+  Lag    Correlation    Std Error
+  ---    -----------    ---------
+  Lag   1     0.887564     0.182574
+  Lag   2     0.770832     0.293004
+  Lag   3     0.653318     0.354208
+  Lag   4     0.547910     0.392324
+  Lag   5     0.419597     0.417052
+  Lag   6     0.285780     0.430894
+  Lag   7     0.192262     0.437166
+  Lag   8     0.089177     0.439976
+  Lag   9     0.023283     0.440578
+  Lag  10    -0.038872     0.440619
+  Lag  11    -0.048900     0.440733
+  Lag  12    -0.038211     0.440914
+  Lag  13    -0.069847     0.441024
+  Lag  14    -0.108639     0.441393
+
+Model: ARIMA(1,0,0)
+
+Parameter Estimates:
+Parameter      Estimate      Std Error     t Value       Pr > |t|
+-----------    ----------    ----------    ----------    ----------
+ar1                0.9592        0.0421         22.78        0.0000
+intercept      55119531.9477        0.0000    7122675211769529344.00        0.0000
+
+Fit Statistics:
+  AIC: 1044.1072
+  BIC: 1048.3108
+  Variance Estimate: 60600473025796.695312
+
+ADF Unit Root Test:
+  Test Statistic: -2.141396
+  p-value: 0.228198
+  Lags Used: 8
+  Critical Value (1%): -3.788386
+  Critical Value (10%): -2.646397
+  Critical Value (5%): -3.013098
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_flt_arimax21",
+  "source_file": "Models/5-Flt_ARIMAX21.sas",
+  "source_blob_sha": "55c42bf647a6af2b97d22c089e93303b6a4be915",
+  "source_commit": "e70828c7793cb0d764cfe674067bbd8ab204e611",
+  "notes": "ARIMAX(1,2,12) transfer-function model of monthly flight counts (Flt) against the Ramp recovery index, with a 12-period forecast. Original reads PROJECT1.AIRTRAFFIC_F1; replaced with 30 real monthly rows sampled from this repo's own Models/airtraffic_FLT_RAMP.csv, chosen from the post-2021 window where Ramp is non-zero. PROC logic and options unchanged."
+}

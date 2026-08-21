@@ -1,0 +1,73 @@
+/* Adapted from Models/1-RPM_EXPL_ALL_COR_CHECK.sas
+ * Original reads PROJECT1.AIRTRAFFIC1 (a local SAS library on the author's
+ * machine). Here the same 30 monthly rows are sampled directly from the
+ * repo's own Models/airtraffic_FLT_RAMP.csv and loaded inline so the script
+ * runs standalone. The PROC TIMESERIES and PROC ARIMA logic is untouched.
+ */
+
+ods noproctitle;
+ods graphics / imagemap=on;
+
+data work.preProcessedData;
+	input Date :monyy7. RPM Pax Flt ASM LF RAMP;
+	format Date monyy7.;
+	datalines;
+JUL2020 22058844 24053884 427918 45793931 48.17 -0.88888888
+AUG2020 23814064 25831100 459910 49979942 47.65 -0.85185184
+SEP2020 23063760 25268025 397791 43165905 53.43 -0.8148148
+OCT2020 27858809 30009436 433913 49271621 56.54 -0.77777776
+NOV2020 27949973 28757534 450701 53674509 52.07 -0.74074072
+DEC2020 30826732 30532865 467620 57387103 53.72 -0.70370368
+JAN2021 27792473 27291696 449262 55241945 50.31 -0.66666664
+FEB2021 26318431 26604490 396590 48894173 53.83 -0.6296296
+MAR2021 42678566 42796798 541632 67259515 63.45 -0.59259256
+APR2021 47638554 47796661 555249 68916725 69.12 -0.55555552
+MAY2021 57814938 57693367 610401 76718359 75.36 -0.51851848
+JUN2021 68533017 66145224 666566 84559672 81.05 -0.48148144
+JUL2021 78039874 73772808 717100 92551868 84.32 -0.4444444
+AUG2021 71730666 66988064 712664 91174089 78.67 -0.40740736
+SEP2021 60545242 58746082 654042 83937590 72.13 -0.37037032
+OCT2021 66919419 65906829 677379 87171954 76.77 -0.33333328
+NOV2021 67941900 65777748 668512 86145540 78.87 -0.29629624
+DEC2021 71870782 66628465 665686 90124701 79.75 -0.2592592
+JAN2022 56453337 51863112 628054 85200910 66.26 -0.22222216
+FEB2022 58032817 54801918 586629 79148105 73.32 -0.18518512
+MAR2022 77887859 72489903 691979 94020835 82.84 -0.14814808
+APR2022 78800100 71916439 679597 92444015 85.24 -0.11111104
+MAY2022 83495540 75777537 709698 97237814 85.87 -0.074074
+JUN2022 87619968 77392138 708118 98299154 89.14 -0.03703696
+JUL2022 92074279 80375197 739118 104620153 88.01 0
+AUG2022 87914480 76635996 726120 103082546 85.29 0
+SEP2022 80324058 71426961 679388 94984116 84.57 0
+OCT2022 84114840 76349699 697047 98098981 85.74 0
+NOV2022 78886747 71896946 664820 94867498 83.15 0
+DEC2022 82320321 71887680 663948 98645259 83.45 0
+;
+run;
+
+proc sort data=work.preProcessedData out=Work.preProcessedData;
+	by Date;
+run;
+
+proc timeseries data=Work.preProcessedData seasonality=12 plots=(series cycles
+		corr decomp tc tcc sc ic) crossplots=(series ccf);
+	id Date interval=month;
+	var RPM / accumulate=none transform=none dif=0 sdif=0;
+	crossvar Pax / accumulate=none transform=none dif=0 sdif=0;
+	crossvar Flt / accumulate=none transform=none dif=0 sdif=0;
+	crossvar ASM / accumulate=none transform=none dif=0 sdif=0;
+	crossvar LF / accumulate=none transform=none dif=0 sdif=0;
+	crossvar RAMP / accumulate=none transform=none dif=0 sdif=0;
+	decomp tc trendcycle seasonal irregular / mode=multoradd;
+	ods exclude CCFNORMPlot;
+run;
+
+/* Unit root test analysis */
+proc arima data=Work.preProcessedData plots=none;
+	ods select StationarityTests;
+	identify var=RPM stationarity=(adf=3);
+	run;
+quit;
+
+proc delete data=Work.preProcessedData;
+run;

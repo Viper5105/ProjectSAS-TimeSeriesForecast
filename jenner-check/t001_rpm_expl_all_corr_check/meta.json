@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_rpm_expl_all_corr_check",
+  "source_file": "Models/1-RPM_EXPL_ALL_COR_CHECK.sas",
+  "source_blob_sha": "91ad1472e7a8ce395ec5d6e91eb4758ec9814d63",
+  "source_commit": "e70828c7793cb0d764cfe674067bbd8ab204e611",
+  "notes": "PROC TIMESERIES seasonal decomposition + PROC ARIMA stationarity (ADF) check on monthly RPM (revenue passenger miles) with Pax/Flt/ASM/LF/Ramp as crossvars. Original reads PROJECT1.AIRTRAFFIC1 (local SAS library); replaced with 30 real monthly rows sampled directly from this repo's Models/airtraffic_FLT_RAMP.csv (Jul2020-Dec2022, spanning the COVID recovery period so Ramp is non-zero). PROC logic and options unchanged."
+}
